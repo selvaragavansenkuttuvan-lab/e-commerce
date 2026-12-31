@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.pk }}{% endblock %}
+{% block content %}
+<h1>Order #{{ order.pk }}</h1>
+<p>Status: <strong>{{ order.get_status_display }}</strong></p>
+<p>Deliver to: {{ order.full_name }}, {{ order.phone }}<br>{{ order.address|linebreaksbr }}</p>
+<table>
+  <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+  {% for item in order.items.all %}
+    <tr><td>{{ item.product.name }}</td><td>₹{{ item.price }}</td><td>{{ item.quantity }}</td><td>₹{{ item.subtotal }}</td></tr>
+  {% endfor %}
+</table>
+<p class="price">Total: ₹{{ order.total }}</p>
+{% endblock %}

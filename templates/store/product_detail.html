@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="card detail">
+  <div class="icon">{{ product.icon }}</div>
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
+  <p class="price">₹{{ product.price }}</p>
+  {% if product.stock %}
+    <p>{{ product.stock }} in stock</p>
+    <form method="post" action="{% url 'cart_update' product.pk %}">{% csrf_token %}
+          <input type="hidden" name="add" value="1">
+      <label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+      <button>Add to cart</button>
+    </form>
+  {% else %}<p>Out of stock</p>{% endif %}
+</div>
+{% endblock %}
